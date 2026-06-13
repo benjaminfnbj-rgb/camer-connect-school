@@ -17,14 +17,22 @@ export default async function ProfilEtablissement({ params }) {
     <>
       <div className="profile-head">
         <div className="container">
-          <div className="badges">
-            <span className="badge cat">{CATEGORIES[inst.category]?.label}</span>
-            <span className="badge pub">{inst.status === 'public' ? 'Public' : 'Privé'}</span>
-            {inst.verified && <span className="badge ver">Vérifié</span>}
-          </div>
-          <h1>{inst.name}</h1>
-          <div className="meta">
-            {inst.city}, région {inst.region}
+          <div className="profile-head-row">
+            {inst.logo_url && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="profile-logo" src={inst.logo_url} alt={`Logo ${inst.name}`} />
+            )}
+            <div>
+              <div className="badges">
+                <span className="badge cat">{CATEGORIES[inst.category]?.label}</span>
+                <span className="badge pub">{inst.status === 'public' ? 'Public' : 'Privé'}</span>
+                {inst.verified && <span className="badge ver">Vérifié</span>}
+              </div>
+              <h1>{inst.name}</h1>
+              <div className="meta">
+                {inst.city}, région {inst.region}
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -79,6 +87,16 @@ export default async function ProfilEtablissement({ params }) {
             )}
             {!inst.address && !inst.phone && !inst.email && !inst.whatsapp && (
               <p className="meta">Coordonnées non renseignées.</p>
+            )}
+            {inst.whatsapp && (
+              <a
+                className="btn-whatsapp"
+                href={`https://wa.me/${inst.whatsapp.replace(/\D/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Contacter sur WhatsApp
+              </a>
             )}
           </div>
         </aside>

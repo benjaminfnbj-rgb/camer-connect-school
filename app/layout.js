@@ -1,5 +1,6 @@
 import './globals.css';
 import Link from 'next/link';
+import Header from '../components/Header';
 
 export const metadata = {
   title: 'Camer Connect School — Annuaire des établissements scolaires du Cameroun',
@@ -18,20 +19,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fr">
       <body>
-        <header className="header">
-          <div className="container header-inner">
-            <Link href="/" className="logo">
-              <span className="logo-mark">C</span>
-              Camer Connect School
-            </Link>
-            <nav className="nav">
-              <Link href="/etablissements">Établissements</Link>
-              <Link href="/concours" className="keep">Concours</Link>
-              <Link href="/connexion">Connexion</Link>
-              <Link href="/inscription" className="cta">Inscrire mon école</Link>
-            </nav>
-          </div>
-        </header>
+        <Header />
         <main>{children}</main>
         <footer className="footer">
           <div className="container footer-inner">
