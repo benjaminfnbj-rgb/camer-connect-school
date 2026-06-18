@@ -6,6 +6,9 @@ import { usePathname } from 'next/navigation';
 
 const LINKS = [
   { href: '/etablissements', label: 'Établissements' },
+  { href: '/librairies', label: 'Librairies' },
+  { href: '/bibliotheques', label: 'Bibliothèques' },
+  { href: '/espace-etudiant', label: 'Espace Étudiant' },
   { href: '/concours', label: 'Concours' },
   { href: '/connexion', label: 'Connexion' },
 ];
