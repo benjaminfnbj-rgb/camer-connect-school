@@ -38,7 +38,7 @@ export default async function Tarifs() {
               )}
             </div>
             <ul className="pricing-features">
-              {(JSON.parse(plan.features || '[]')).map((feat) => (
+              {(Array.isArray(plan.features) ? plan.features : JSON.parse(plan.features || '[]')).map((feat) => (
                 <li key={feat}>{feat}</li>
               ))}
             </ul>
